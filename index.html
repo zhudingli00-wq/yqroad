@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>延庆路66# 装饰项目报价</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9A96E;--gold-light:#E8D5A8;--gold-dark:#8B6914;--bg-deep:#0A0A0F;--bg-card:rgba(20,20,30,0.85);--bg-card-hover:rgba(30,30,45,0.95);--text-primary:#F0EDE6;--text-secondary:#9A9494;--accent-ceil:rgba(120,180,255,0.8);--accent-floor:rgba(255,170,80,0.8);--accent-wall:rgba(180,130,255,0.8)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter','Noto Serif SC',sans-serif;background:var(--bg-deep);color:var(--text-primary);overflow-x:hidden}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse at 20% 0%,rgba(201,169,110,0.06) 0%,transparent 50%),radial-gradient(ellipse at 80% 100%,rgba(201,169,110,0.04) 0%,transparent 50%);pointer-events:none;z-index:0}
+.font-serif{font-family:'Noto Serif SC',serif}
+.gold-gradient{background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.card{background:var(--bg-card);border:1px solid rgba(201,169,110,0.15);border-radius:16px;backdrop-filter:blur(20px)}
+.card:hover{border-color:rgba(201,169,110,0.35)}
+.glow-line{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.progress-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-light));z-index:9999;transform-origin:left;transform:scaleX(0)}
+.stat-num{font-family:'Inter',sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:20px;font-size:12px;border:1px solid rgba(201,169,110,0.25);background:rgba(201,169,110,0.08);color:var(--gold-light);cursor:pointer;transition:all .3s}
+.chip:hover,.chip.active{background:rgba(201,169,110,0.2);border-color:var(--gold)}
+.detail-table{width:100%;border-collapse:collapse;font-size:13px}
+.detail-table th{text-align:left;padding:10px 12px;color:var(--gold);border-bottom:1px solid rgba(201,169,110,0.2);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.detail-table td{padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--text-secondary)}
+.detail-table tr:hover td{color:var(--text-primary);background:rgba(201,169,110,0.04)}
+.detail-table td:last-child{text-align:right;font-family:'Inter';font-weight:600;color:var(--gold-light)}
+section{position:relative;z-index:1}
+.fade-up{opacity:0;transform:translateY(40px)}
+@media(max-width:768px){.grid-responsive{grid-template-columns:1fr !important}}
+</style>
+</head>
+<body>
+<!-- Progress bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Hero -->
+<section class="min-h-[60vh] flex flex-col justify-center items-center px-6 pt-20 pb-12 text-center">
+  <p class="text-sm tracking-[6px] uppercase mb-4" style="color:var(--gold)">住森匞营 · 精装施工报价</p>
+  <h1 class="font-serif text-4xl md:text-6xl font-black mb-4 fade-up gold-gradient leading-tight">延庆路66#</h1>
+  <h2 class="font-serif text-xl md:text-2xl mb-8 fade-up" style="color:var(--text-secondary)">装饰项目报价总览</h2>
+  <div class="glow-line w-48 mx-auto mb-10 fade-up"></div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-4xl w-full fade-up">
+    <div class="card p-5 text-center">
+      <p class="text-xs mb-2" style="color:var(--text-secondary)">工程总价</p>
+      <p class="stat-num text-2xl gold-gradient">¥914,667</p>
+    </div>
+    <div class="card p-5 text-center">
+      <p class="text-xs mb-2" style="color:var(--text-secondary)">建筑面积</p>
+      <p class="stat-num text-2xl" style="color:var(--gold-light)">290 m²</p>
+    </div>
+    <div class="card p-5 text-center">
+      <p class="text-xs mb-2" style="color:var(--text-secondary)">直接费</p>
+      <p class="stat-num text-2xl" style="color:var(--gold-light)">¥816,667</p>
+    </div>
+    <div class="card p-5 text-center">
+      <p class="text-xs mb-2" style="color:var(--text-secondary)">管理费 (12%)</p>
+      <p class="stat-num text-2xl" style="color:var(--gold-light)">¥98,000</p>
+    </div>
+  </div>
+  <p class="mt-6 text-xs fade-up" style="color:var(--text-secondary)">单价 ¥3,154 / m² · 不含税金 · 报价有效期至2026年3月31日</p>
+</section>
+
+<!-- Section: Cost Structure Donut -->
+<section class="px-6 py-16 max-w-6xl mx-auto">
+  <h3 class="font-serif text-2xl md:text-3xl mb-2 fade-up gold-gradient">费用结构总览</h3>
+  <p class="text-sm mb-8 fade-up" style="color:var(--text-secondary)">直接费由三大部分构成：各楼层内装、强弱电安装、施工措施费</p>
+  <div class="grid md:grid-cols-2 gap-8 grid-responsive">
+    <div class="card p-6 fade-up" id="donutChart" style="height:420px"></div>
+    <div class="card p-6 fade-up flex flex-col justify-center">
+      <div id="donutLegend"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Section: Floor Comparison -->
+<section class="px-6 py-16 max-w-6xl mx-auto">
+  <h3 class="font-serif text-2xl md:text-3xl mb-2 fade-up gold-gradient">楼层费用对比</h3>
+  <p class="text-sm mb-8 fade-up" style="color:var(--text-secondary)">点击楼层查看房间明细 · 各楼层基础内装费用横向比较</p>
+  <div class="card p-6 fade-up" id="floorBarChart" style="height:380px"></div>
+</section>
+
+<!-- Section: Floor Drill-down -->
+<section class="px-6 py-16 max-w-6xl mx-auto">
+  <h3 class="font-serif text-2xl md:text-3xl mb-2 fade-up gold-gradient">楼层 · 房间明细</h3>
+  <p class="text-sm mb-6 fade-up" style="color:var(--text-secondary)">选择楼层，查看各房间天花/地面/墙面工程的费用构成</p>
+  <div class="flex flex-wrap gap-2 mb-6 fade-up" id="floorChips"></div>
+  <div class="grid md:grid-cols-2 gap-8 grid-responsive">
+    <div class="card p-6 fade-up" id="roomStackChart" style="height:420px"></div>
+    <div class="card p-6 fade-up" id="roomDetailPanel">
+      <p class="text-sm" style="color:var(--text-secondary)">点击左侧图表中的房间查看工程明细</p>
+    </div>
+  </div>
+</section>
+
+<!-- Section: Electrical & Measures side by side -->
+<section class="px-6 py-16 max-w-6xl mx-auto">
+  <h3 class="font-serif text-2xl md:text-3xl mb-2 fade-up gold-gradient">强弱电 · 措施费</h3>
+  <p class="text-sm mb-8 fade-up" style="color:var(--text-secondary)">强弱电安装与施工措施费用分项明细</p>
+  <div class="grid md:grid-cols-2 gap-8 grid-responsive">
+    <div class="card p-6 fade-up">
+      <h4 class="text-lg font-serif mb-4" style="color:var(--gold)">强弱电安装 · ¥209,050</h4>
+      <div id="elecChart" style="height:280px"></div>
+    </div>
+    <div class="card p-6 fade-up">
+      <h4 class="text-lg font-serif mb-4" style="color:var(--gold)">施工措施费 · ¥206,160</h4>
+      <div id="measuresChart" style="height:380px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Section: Unit Cost -->
+<section class="px-6 py-16 max-w-6xl mx-auto">
+  <h3 class="font-serif text-2xl md:text-3xl mb-2 fade-up gold-gradient">单位面积造价分析</h3>
+  <p class="text-sm mb-8 fade-up" style="color:var(--text-secondary)">基于建筑面积290m²的各项单位成本指标</p>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 fade-up" id="unitCostCards"></div>
+</section>
+
+<!-- Footer -->
+<footer class="px-6 py-12 text-center" style="color:var(--text-secondary)">
+  <div class="glow-line w-32 mx-auto mb-6"></div>
+  <p class="text-xs">延庆路66# 装饰项目报价 · 住森匞营 · 2026年3月</p>
+  <p class="text-xs mt-1 opacity-50">本报价不含主材 · 不含税金 · 详见合同附件</p>
+</footer>
+<script>
+const DATA = {"summary":{"project":"延庆路66# 装饰项目报价","direct_cost":816667.22,"management_fee":98000.07,"tax":0,"total":914667.28,"area":290},"floors":{"1F":{"健身花园":{"天花工程":[],"地面工程":[{"name":"毛坯地面清理清扫","unit":"m2","qty":9.58,"total":33.53},{"name":"地面自流平（厚度≤30mm）","unit":"m2","qty":9.58,"total":637.07},{"name":"地面刷地固","unit":"m2","qty":9.58,"total":176.75},{"name":"地面地暖填充及找平、表面收光（厚度≤50mm）","unit":"m2","qty":9.58,"total":1077.75}],"墙面工程":[{"name":"墙面刷界面剂","unit":"m2","qty":22.25,"total":410.51},{"name":"墙面轻钢龙骨","unit":"m2","qty":1.61,"total":197.22},{"name":"墙面轻钢龙骨封欧松板","unit":"m2","qty":1.61,"total":232.65},{"name":"底层石膏找平、打磨处理（冲筋工艺满刮）","unit":"m2","qty":20.64,"total":2213.64},{"name":"墙面贴网格布","unit":"m2","qty":20.64,"total":295.15},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":20.64,"total":1300.32},{"name":"门套定制木基层","unit":"m","qty":10.38,"total":1271.55},{"name":"门套木基础外部刷清漆、防火涂料","unit":"m","qty":10.38,"total":190.99}],"其他工程":[]},"厨房":{"天花工程":[{"name":"天花轻钢龙骨制作","unit":"m2","qty":15.6,"total":2870.4},{"name":"天花9.5mm双层耐水石膏板吊顶","unit":"m2","qty":15.6,"total":2632.5},{"name":"线性轨道灯槽制作","unit":"m","qty":10.5,"total":2467.5},{"name":"嵌入式射灯预埋","unit":"个","qty":5.0,"total":417.0},{"name":"天花钉眼封堵","unit":"m2","qty":15.6,"total":142.74},{"name":"天花接缝批嵌石膏、贴绷带","unit":"m2","qty":15.6,"total":397.8},{"name":"基层满批耐水腻子2遍、打磨2遍","unit":"m2","qty":15.6,"total":1064.7},{"name":"检修口安制","unit":"个","qty":1.0,"total":274.25},{"name":"线型无框出风口基层板预制","unit":"m","qty":2.4,"total":220.8}],"地面工程":[{"name":"毛坯地面清理清扫","unit":"m2","qty":15.6,"total":54.6},{"name":"防水处理做R角","unit":"m","qty":14.37,"total":883.75},{"name":"管道四周防水处理","unit":"项","qty":1.0,"total":132.0},{"name":"地面刷防水（涂刷3遍）","unit":"m2","qty":15.6,"total":1123.2},{"name":"地面地暖填充及找平、表面收光（厚度≤50mm）","unit":"m2","qty":14.6,"total":1642.5},{"name":"淋浴房、门槛石止水钢板","unit":"项","qty":1.0,"total":565.0},{"name":"门槛止水钢板双面防水处理","unit":"项","qty":1.0,"total":82.0},{"name":"瓷砖刷背胶","unit":"m2","qty":15.6,"total":725.4},{"name":"铺贴地砖（瓷砖甲供）","unit":"m2","qty":15.6,"total":2928.9}],"墙面工程":[{"name":"墙面基层毛坯粉刷规整（冲筋规方工艺）","unit":"m2","qty":30.82,"total":3152.89},{"name":"墙面刷防水（涂刷3遍）","unit":"m2","qty":30.82,"total":2219.04},{"name":"底层石膏找平、打磨处理（冲筋工艺满刮）","unit":"m2","qty":6.22,"total":667.1},{"name":"墙面贴网格布","unit":"m2","qty":6.22,"total":88.95},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":6.22,"total":391.86},{"name":"门套定制木基层","unit":"m","qty":5.6,"total":686.0},{"name":"门套木基础外部刷清漆、防火涂料","unit":"m","qty":5.6,"total":103.04}],"其他工程":[]},"洗衣房":{"天花工程":[{"name":"天花轻钢龙骨制作","unit":"m2","qty":4.04,"total":743.36},{"name":"天花9.5mm双层耐水石膏板吊顶","unit":"m2","qty":4.04,"total":681.75},{"name":"定制反光灯槽","unit":"m","qty":2.19,"total":716.13},{"name":"灯带箱基础外部刷清漆、防火涂料","unit":"m","qty":2.19,"total":40.3},{"name":"嵌入式射灯预埋","unit":"个","qty":3.0,"total":250.2},{"name":"天花钉眼封堵","unit":"m2","qty":4.04,"total":36.97},{"name":"天花接缝批嵌石膏、贴绷带","unit":"m2","qty":4.04,"total":103.02},{"name":"基层满批耐水腻子2遍、打磨2遍","unit":"m2","qty":4.04,"total":275.73},{"name":"窗帘盒/跌级侧面基层满批耐水腻子2遍、打磨2遍","unit":"m2","qty":0.66,"total":45.05},{"name":"顶面阳角安装护角条","unit":"m","qty":2.19,"total":26.83},{"name":"检修口安制","unit":"个","qty":1.0,"total":274.25},{"name":"线型无框出风口基层板预制","unit":"m","qty":2.19,"total":201.48}],"地面工程":[{"name":"毛坯地面清理清扫","unit":"m2","qty":4.04,"total":14.14},{"name":"防水处理做R角","unit":"m","qty":10.79,"total":663.59},{"name":"管道四周防水处理","unit":"项","qty":1.0,"total":132.0},{"name":"地面刷防水（涂刷3遍）","unit":"m2","qty":4.04,"total":290.88},{"name":"地面地暖填充及找平、表面收光（厚度≤50mm）","unit":"m2","qty":3.04,"total":342.0},{"name":"淋浴房、门槛石止水钢板","unit":"项","qty":1.0,"total":565.0},{"name":"门槛止水钢板双面防水处理","unit":"项","qty":1.0,"total":82.0},{"name":"瓷砖刷背胶","unit":"m2","qty":4.04,"total":187.86},{"name":"铺贴地砖（瓷砖甲供）","unit":"m2","qty":4.04,"total":758.51}],"墙面工程":[{"name":"墙面基层毛坯粉刷规整（冲筋规方工艺）","unit":"m2","qty":24.82,"total":2539.09},{"name":"墙面刷防水（涂刷3遍）","unit":"m2","qty":24.82,"total":1787.04},{"name":"墙面拉毛","unit":"m2","qty":24.82,"total":632.91},{"name":"瓷砖刷背胶","unit":"m2","qty":24.82,"total":1154.13},{"name":"铺贴地砖（瓷砖甲供）","unit":"m2","qty":24.82,"total":4659.95},{"name":"门套定制木基层","unit":"m","qty":5.3,"total":649.25},{"name":"门套木基础外部刷清漆、防火涂料","unit":"m","qty":5.3,"total":97.52}],"其他工程":[]},"公卫":{"天花工程":[{"name":"天花轻钢龙骨制作","unit":"m2","qty":2.72,"total":500.48},{"name":"天花9.5mm双层耐水石膏板吊顶","unit":"m2","qty":2.72,"total":459.0},{"name":"定制反光灯槽","unit":"m","qty":1.77,"total":578.79},{"name":"灯带箱基础外部刷清漆、防火涂料","unit":"m","qty":1.77,"total":32.57},{"name":"天花钉眼封堵","unit":"m2","qty":2.72,"total":24.89},{"name":"天花接缝批嵌石膏、贴绷带","unit":"m2","qty":2.72,"total":69.36},{"name":"基层满批耐水腻子2遍、打磨2遍","unit":"m2","qty":2.72,"total":185.64},{"name":"窗帘盒/跌级侧面基层满批耐水腻子2遍、打磨2遍","unit":"m2","qty":0.53,"total":36.17},{"name":"顶面阳角安装护角条","unit":"m","qty":1.77,"total":21.68},{"name":"检修口安制","unit":"个","qty":1.0,"total":274.25},{"name":"线型无框出风口基层板预制","unit":"m","qty":1.77,"total":162.84}],"地面工程":[{"name":"毛坯地面清理清扫","unit":"m2","qty":2.72,"total":9.52},{"name":"防水处理做R角","unit":"m","qty":7.78,"total":478.47},{"name":"管道四周防水处理","unit":"项","qty":1.0,"total":132.0},{"name":"地面刷防水（涂刷3遍）","unit":"m2","qty":2.72,"total":195.84},{"name":"地面地暖填充及找平、表面收光（厚度≤50mm）","unit":"m2","qty":1.72,"total":193.5},{"name":"淋浴房、门槛石止水钢板","unit":"项","qty":1.0,"total":565.0},{"name":"门槛止水钢板双面防水处理","unit":"项","qty":1.0,"total":82.0}],"墙面工程":[{"name":"墙面基层毛坯粉刷规整（冲筋规方工艺）","unit":"m2","qty":22.91,"total":2343.69},{"name":"墙面刷防水（涂刷3遍）","unit":"m2","qty":22.91,"total":1649.52},{"name":"墙面拉毛","unit":"m2","qty":22.91,"total":584.21},{"name":"瓷砖刷背胶","unit":"m2","qty":22.91,"total":1065.32},{"name":"铺贴地砖（瓷砖甲供）","unit":"m2","qty":22.91,"total":4301.35},{"name":"门套定制木基层","unit":"m","qty":5.5,"total":673.75},{"name":"门套木基础外部刷清漆、防火涂料","unit":"m","qty":5.5,"total":101.2}],"其他工程":[]},"餐厅&起居室":{"天花工程":[{"name":"天花轻钢龙骨制作","unit":"m2","qty":31.05,"total":5713.2},{"name":"天花9.5mm双层石膏板吊顶","unit":"m2","qty":31.05,"total":4750.65},{"name":"定制窗帘盒","unit":"m","qty":4.53,"total":1250.28},{"name":"窗帘盒基础外部刷清漆、防火涂料","unit":"m","qty":4.53,"total":83.35},{"name":"定制反光灯槽","unit":"m","qty":21.76,"total":7115.52},{"name":"灯带箱基础外部刷清漆、防火涂料","unit":"m","qty":21.76,"total":400.38},{"name":"线性轨道灯槽制作","unit":"m","qty":5.3,"total":1245.5},{"name":"嵌入式射灯预埋","unit":"个","qty":7.0,"total":583.8},{"name":"天花钉眼封堵","unit":"m2","qty":31.05,"total":284.11},{"name":"天花接缝批嵌石膏、贴绷带","unit":"m2","qty":31.05,"total":791.77},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":31.05,"total":1956.15},{"name":"窗帘盒/跌级侧面基层满批腻子2遍、打磨2遍","unit":"m2","qty":9.61,"total":605.43},{"name":"顶面阳角安装护角条","unit":"m","qty":48.05,"total":588.61},{"name":"检修口安制","unit":"个","qty":1.0,"total":274.25},{"name":"线型无框出风口基层板预制","unit":"m","qty":3.99,"total":367.08}],"地面工程":[{"name":"毛坯地面清理清扫","unit":"m2","qty":31.05,"total":108.67},{"name":"地面自流平（厚度≤30mm）","unit":"m2","qty":31.05,"total":2064.82},{"name":"地面刷地固","unit":"m2","qty":31.05,"total":572.87},{"name":"地面地暖填充及找平、表面收光（厚度≤50mm）","unit":"m2","qty":31.05,"total":3493.12}],"墙面工程":[{"name":"墙面刷界面剂","unit":"m2","qty":58.16,"total":1073.05},{"name":"墙面轻钢龙骨（弧形）","unit":"m2","qty":16.37,"total":3151.22},{"name":"墙面轻钢龙骨封欧松板（弧形）","unit":"m2","qty":16.37,"total":3183.97},{"name":"底层石膏找平、打磨处理（冲筋工艺满刮）","unit":"m2","qty":41.79,"total":4481.98},{"name":"墙面贴网格布","unit":"m2","qty":41.79,"total":597.6},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":41.79,"total":2632.77},{"name":"门套定制木基层","unit":"m","qty":10.05,"total":1231.12},{"name":"门套木基础外部刷清漆、防火涂料","unit":"m","qty":10.05,"total":184.92}],"其他工程":[]},"楼梯口走道":{"天花工程":[{"name":"天花轻钢龙骨制作","unit":"m2","qty":1.1,"total":202.4},{"name":"天花9.5mm双层石膏板吊顶","unit":"m2","qty":1.1,"total":168.3},{"name":"嵌入式射灯预埋","unit":"个","qty":1.0,"total":83.4},{"name":"天花钉眼封堵","unit":"m2","qty":1.1,"total":10.06},{"name":"天花接缝批嵌石膏、贴绷带","unit":"m2","qty":1.1,"total":28.05},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":1.1,"total":69.3}],"地面工程":[{"name":"毛坯地面清理清扫","unit":"m2","qty":1.1,"total":3.85},{"name":"地面自流平（厚度≤30mm）","unit":"m2","qty":1.1,"total":73.15},{"name":"地面刷地固","unit":"m2","qty":1.1,"total":20.3},{"name":"地面地暖填充及找平、表面收光（厚度≤50mm）","unit":"m2","qty":1.1,"total":123.75}],"墙面工程":[{"name":"墙面刷界面剂","unit":"m2","qty":5.35,"total":98.71},{"name":"底层石膏找平、打磨处理（冲筋工艺满刮）","unit":"m2","qty":5.35,"total":573.79},{"name":"墙面贴网格布","unit":"m2","qty":5.35,"total":76.5},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":5.35,"total":337.05},{"name":"门套定制木基层","unit":"m","qty":5.3,"total":649.25},{"name":"门套木基础外部刷清漆、防火涂料","unit":"m","qty":5.3,"total":97.52}],"其他工程":[]},"楼梯间":{"天花工程":[],"地面工程":[{"name":"毛坯地面清理清扫","unit":"m2","qty":6.38,"total":22.33},{"name":"地面自流平（厚度≤30mm）","unit":"m2","qty":6.38,"total":424.27},{"name":"地面刷地固","unit":"m2","qty":6.38,"total":117.71},{"name":"地面地暖填充及找平、表面收光（厚度≤50mm）","unit":"m2","qty":6.38,"total":717.75}],"墙面工程":[{"name":"墙面刷界面剂","unit":"m2","qty":38.49,"total":710.14},{"name":"底层石膏找平、打磨处理（冲筋工艺满刮）","unit":"m2","qty":38.49,"total":4128.05},{"name":"墙面贴网格布","unit":"m2","qty":38.49,"total":550.41},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":38.49,"total":2424.87}],"其他工程":[]},"花园":{"天花工程":[],"地面工程":[],"墙面工程":[{"name":"墙面刷界面剂","unit":"m2","qty":36.83,"total":679.51},{"name":"底层石膏找平、打磨处理（冲筋工艺满刮）","unit":"m2","qty":35.12,"total":3766.62},{"name":"墙面贴网格布","unit":"m2","qty":35.12,"total":502.22},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":35.12,"total":2212.56},{"name":"门套定制木基层","unit":"m","qty":6.4,"total":784.0},{"name":"门套木基础外部刷清漆、防火涂料","unit":"m","qty":6.4,"total":117.76}],"其他工程":[]}},"2F":{"女儿卧":{"天花工程":[{"name":"天花轻钢龙骨制作","unit":"m2","qty":12.43,"total":2287.12},{"name":"天花9.5mm双层石膏板吊顶","unit":"m2","qty":12.43,"total":1901.79},{"name":"定制反光灯槽","unit":"m","qty":3.53,"total":1154.31},{"name":"灯带箱基础外部刷清漆、防火涂料","unit":"m","qty":3.53,"total":64.95},{"name":"嵌入式射灯预埋","unit":"个","qty":8.0,"total":667.2},{"name":"天花钉眼封堵","unit":"m2","qty":12.43,"total":113.73},{"name":"天花接缝批嵌石膏、贴绷带","unit":"m2","qty":12.43,"total":316.96},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":12.43,"total":783.09},{"name":"窗帘盒/跌级侧面基层满批腻子2遍、打磨2遍","unit":"m2","qty":1.41,"total":88.83},{"name":"顶面阳角安装护角条","unit":"m","qty":3.53,"total":43.24},{"name":"检修口安制","unit":"个","qty":1.0,"total":274.25},{"name":"线型无框出风口基层板预制","unit":"m","qty":1.2,"total":110.4}],"地面工程":[{"name":"毛坯地面清理清扫","unit":"m2","qty":12.43,"total":43.51},{"name":"地面自流平（厚度≤30mm）","unit":"m2","qty":12.43,"total":826.6},{"name":"地面刷地固","unit":"m2","qty":12.43,"total":229.33},{"name":"地面地暖填充及找平、表面收光（厚度≤50mm）","unit":"m2","qty":12.43,"total":1398.38}],"墙面工程":[{"name":"墙面刷界面剂","unit":"m2","qty":30.71,"total":566.6},{"name":"墙面轻钢龙骨","unit":"m2","qty":30.71,"total":3761.97},{"name":"墙面轻钢龙骨封欧松板","unit":"m2","qty":30.71,"total":4437.6},{"name":"门套定制木基层","unit":"m","qty":5.4,"total":661.5},{"name":"门套木基础外部刷清漆、防火涂料","unit":"m","qty":5.4,"total":99.36},{"name":"窗套定制木基层","unit":"m","qty":8.6,"total":1053.5},{"name":"窗套木基础外部刷清漆、防火涂料","unit":"m","qty":8.6,"total":158.24}],"其他工程":[]},"女儿卫":{"天花工程":[{"name":"天花轻钢龙骨制作","unit":"m2","qty":3.35,"total":616.4},{"name":"天花9.5mm双层耐水石膏板吊顶","unit":"m2","qty":3.35,"total":565.31},{"name":"定制反光灯槽","unit":"m","qty":3.47,"total":1134.69},{"name":"灯带箱基础外部刷清漆、防火涂料","unit":"m","qty":3.47,"total":63.85},{"name":"移门轨道钢架基础定制","unit":"m","qty":1.45,"total":327.7},{"name":"嵌入式射灯预埋","unit":"个","qty":2.0,"total":166.8},{"name":"天花钉眼封堵","unit":"m2","qty":3.35,"total":30.65},{"name":"天花接缝批嵌石膏、贴绷带","unit":"m2","qty":3.35,"total":85.42},{"name":"基层满批耐水腻子2遍、打磨2遍","unit":"m2","qty":3.35,"total":228.64},{"name":"窗帘盒/跌级侧面基层满批耐水腻子2遍、打磨2遍","unit":"m2","qty":1.04,"total":70.98},{"name":"顶面阳角安装护角条","unit":"m","qty":3.47,"total":42.51}],"地面工程":[{"name":"毛坯地面清理清扫","unit":"m2","qty":3.35,"total":11.72},{"name":"防水处理做R角","unit":"m","qty":8.17,"total":502.45},{"name":"管道四周防水处理","unit":"项","qty":1.0,"total":132.0},{"name":"地面刷防水（涂刷3遍）","unit":"m2","qty":3.35,"total":241.2},{"name":"地面地暖填充及找平、表面收光（厚度≤50mm）","unit":"m2","qty":2.35,"total":264.38},{"name":"淋浴房、门槛石止水钢板","unit":"项","qty":2.0,"total":1130.0},{"name":"门槛止水钢板双面防水处理","unit":"项","qty":2.0,"total":164.0},{"name":"瓷砖刷背胶","unit":"m2","qty":3.35,"total":155.78},{"name":"铺贴地砖（瓷砖甲供）","unit":"m2","qty":3.35,"total":628.96}],"墙面工程":[{"name":"墙面基层毛坯粉刷规整（冲筋规方工艺）","unit":"m2","qty":22.33,"total":2284.36},{"name":"墙面刷防水（涂刷3遍）","unit":"m2","qty":22.33,"total":1607.76},{"name":"墙面拉毛","unit":"m2","qty":22.33,"total":569.41},{"name":"瓷砖刷背胶","unit":"m2","qty":22.33,"total":1038.35},{"name":"铺贴墙砖（瓷砖甲供）","unit":"m2","qty":22.33,"total":4192.46},{"name":"门套定制木基层","unit":"m","qty":5.48,"total":671.3},{"name":"门套木基础外部刷清漆、防火涂料","unit":"m","qty":5.48,"total":100.83}],"其他工程":[]},"主卫":{"天花工程":[{"name":"天花轻钢龙骨制作","unit":"m2","qty":6.52,"total":1199.68},{"name":"天花9.5mm双层耐水石膏板吊顶","unit":"m2","qty":6.52,"total":1100.25},{"name":"定制反光灯槽","unit":"m","qty":3.6,"total":1177.2},{"name":"灯带箱基础外部刷清漆、防火涂料","unit":"m","qty":3.6,"total":66.24},{"name":"移门轨道钢架基础定制","unit":"m","qty":1.58,"total":357.08},{"name":"嵌入式射灯预埋","unit":"个","qty":5.0,"total":417.0},{"name":"天花钉眼封堵","unit":"m2","qty":6.52,"total":59.66},{"name":"天花接缝批嵌石膏、贴绷带","unit":"m2","qty":6.52,"total":166.26},{"name":"基层满批耐水腻子2遍、打磨2遍","unit":"m2","qty":6.52,"total":444.99},{"name":"窗帘盒/跌级侧面基层满批耐水腻子2遍、打磨2遍","unit":"m2","qty":1.26,"total":86.0},{"name":"顶面阳角安装护角条","unit":"m","qty":3.6,"total":44.1},{"name":"检修口安制","unit":"个","qty":1.0,"total":274.25},{"name":"线型无框出风口基层板预制","unit":"m","qty":3.6,"total":331.2}],"地面工程":[{"name":"毛坯地面清理清扫","unit":"m2","qty":6.52,"total":22.82},{"name":"防水处理做R角","unit":"m","qty":9.96,"total":612.54},{"name":"管道四周防水处理","unit":"项","qty":1.0,"total":132.0},{"name":"地面刷防水（涂刷3遍）","unit":"m2","qty":6.52,"total":469.44},{"name":"地面地暖填充及找平、表面收光（厚度≤50mm）","unit":"m2","qty":5.52,"total":621.0},{"name":"淋浴房、门槛石止水钢板","unit":"项","qty":3.0,"total":1695.0},{"name":"门槛止水钢板双面防水处理","unit":"项","qty":3.0,"total":246.0},{"name":"瓷砖刷背胶","unit":"m2","qty":6.52,"total":303.18},{"name":"铺贴地砖（瓷砖甲供）","unit":"m2","qty":6.52,"total":1224.13}],"墙面工程":[{"name":"墙面基层毛坯粉刷规整（冲筋规方工艺）","unit":"m2","qty":26.68,"total":2729.36},{"name":"墙面刷防水（涂刷3遍）","unit":"m2","qty":26.68,"total":1920.96},{"name":"墙面拉毛","unit":"m2","qty":26.68,"total":680.34},{"name":"瓷砖刷背胶","unit":"m2","qty":26.68,"total":1240.62},{"name":"铺贴墙砖（瓷砖甲供）","unit":"m2","qty":26.68,"total":5009.17},{"name":"门套定制木基层","unit":"m","qty":12.35,"total":1512.88},{"name":"门套木基础外部刷清漆、防火涂料","unit":"m","qty":12.35,"total":227.24}],"其他工程":[]},"主卧":{"天花工程":[{"name":"天花轻钢龙骨制作","unit":"m2","qty":21.18,"total":3897.12},{"name":"天花9.5mm双层石膏板吊顶","unit":"m2","qty":21.18,"total":3240.54},{"name":"定制窗帘盒","unit":"m","qty":4.53,"total":1250.28},{"name":"窗帘盒基础外部刷清漆、防火涂料","unit":"m","qty":4.53,"total":83.35},{"name":"定制反光灯槽","unit":"m","qty":16.52,"total":5402.04},{"name":"灯带箱基础外部刷清漆、防火涂料","unit":"m","qty":16.52,"total":303.97},{"name":"嵌入式射灯预埋","unit":"个","qty":6.0,"total":500.4},{"name":"天花钉眼封堵","unit":"m2","qty":21.18,"total":193.8},{"name":"天花接缝批嵌石膏、贴绷带","unit":"m2","qty":21.18,"total":540.09},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":21.18,"total":1334.34},{"name":"窗帘盒/跌级侧面基层满批腻子2遍、打磨2遍","unit":"m2","qty":7.06,"total":444.78},{"name":"顶面阳角安装护角条","unit":"m","qty":37.57,"total":460.23},{"name":"检修口安制","unit":"个","qty":1.0,"total":274.25},{"name":"线型无框出风口基层板预制","unit":"m","qty":3.9,"total":358.8}],"地面工程":[{"name":"毛坯地面清理清扫","unit":"m2","qty":21.18,"total":74.13},{"name":"地面自流平（厚度≤30mm）","unit":"m2","qty":21.18,"total":1408.47},{"name":"地面刷地固","unit":"m2","qty":21.18,"total":390.77},{"name":"地面地暖填充及找平、表面收光（厚度≤50mm）","unit":"m2","qty":21.18,"total":2382.75}],"墙面工程":[{"name":"墙面刷界面剂","unit":"m2","qty":38.84,"total":716.6},{"name":"墙面轻钢龙骨","unit":"m2","qty":12.64,"total":1548.4},{"name":"墙面轻钢龙骨封欧松板","unit":"m2","qty":12.64,"total":1826.48},{"name":"墙面灯槽预留","unit":"m","qty":8.5,"total":518.5},{"name":"底层石膏找平、打磨处理（冲筋工艺满刮）","unit":"m2","qty":26.21,"total":2811.02},{"name":"墙面贴网格布","unit":"m2","qty":26.21,"total":374.8},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":26.21,"total":1651.23},{"name":"门套定制木基层","unit":"m","qty":11.41,"total":1397.72},{"name":"门套木基础外部刷清漆、防火涂料","unit":"m","qty":11.41,"total":209.94},{"name":"窗套定制木基层","unit":"m","qty":8.4,"total":1029.0},{"name":"窗套木基础外部刷清漆、防火涂料","unit":"m","qty":8.4,"total":154.56}],"其他工程":[]},"主卧衣帽间":{"天花工程":[{"name":"天花轻钢龙骨制作","unit":"m2","qty":3.01,"total":553.84},{"name":"天花9.5mm双层石膏板吊顶","unit":"m2","qty":3.01,"total":460.53},{"name":"嵌入式射灯预埋","unit":"个","qty":1.0,"total":83.4},{"name":"天花钉眼封堵","unit":"m2","qty":3.01,"total":27.54},{"name":"天花接缝批嵌石膏、贴绷带","unit":"m2","qty":3.01,"total":76.75},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":3.01,"total":189.63}],"地面工程":[{"name":"毛坯地面清理清扫","unit":"m2","qty":3.01,"total":10.54},{"name":"地面自流平（厚度≤30mm）","unit":"m2","qty":3.01,"total":200.16},{"name":"地面刷地固","unit":"m2","qty":3.01,"total":55.53},{"name":"地面地暖填充及找平、表面收光（厚度≤50mm）","unit":"m2","qty":3.01,"total":338.62}],"墙面工程":[{"name":"墙面刷界面剂","unit":"m2","qty":17.27,"total":318.63},{"name":"墙面轻钢龙骨","unit":"m2","qty":17.27,"total":2115.57},{"name":"墙面轻钢龙骨封欧松板","unit":"m2","qty":17.27,"total":2495.51},{"name":"门套定制木基层","unit":"m","qty":6.1,"total":747.25},{"name":"门套木基础外部刷清漆、防火涂料","unit":"m","qty":6.1,"total":112.24}],"其他工程":[]},"主卧门口走道":{"天花工程":[{"name":"天花轻钢龙骨制作","unit":"m2","qty":3.06,"total":563.04},{"name":"天花9.5mm双层石膏板吊顶","unit":"m2","qty":3.06,"total":468.18},{"name":"嵌入式射灯预埋","unit":"个","qty":2.0,"total":166.8},{"name":"天花钉眼封堵","unit":"m2","qty":3.06,"total":28.0},{"name":"天花接缝批嵌石膏、贴绷带","unit":"m2","qty":3.06,"total":78.03},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":3.06,"total":192.78}],"地面工程":[{"name":"毛坯地面清理清扫","unit":"m2","qty":3.06,"total":10.71},{"name":"地面自流平（厚度≤30mm）","unit":"m2","qty":3.06,"total":203.49},{"name":"地面刷地固","unit":"m2","qty":3.06,"total":56.46},{"name":"地面地暖填充及找平、表面收光（厚度≤50mm）","unit":"m2","qty":3.06,"total":344.25}],"墙面工程":[{"name":"墙面刷界面剂","unit":"m2","qty":12.27,"total":226.38},{"name":"墙面轻钢龙骨","unit":"m2","qty":5.16,"total":632.1},{"name":"墙面轻钢龙骨封欧松板","unit":"m2","qty":5.16,"total":745.62},{"name":"底层石膏找平、打磨处理（冲筋工艺满刮）","unit":"m2","qty":7.11,"total":762.55},{"name":"墙面贴网格布","unit":"m2","qty":7.11,"total":101.67},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":7.11,"total":447.93},{"name":"门套定制木基层","unit":"m","qty":6.4,"total":784.0},{"name":"门套木基础外部刷清漆、防火涂料","unit":"m","qty":6.4,"total":117.76},{"name":"窗套定制木基层","unit":"m","qty":4.5,"total":551.25},{"name":"窗套木基础外部刷清漆、防火涂料","unit":"m","qty":4.5,"total":82.8}],"其他工程":[]},"楼梯间":{"天花工程":[],"地面工程":[],"墙面工程":[{"name":"墙面刷界面剂","unit":"m2","qty":37.19,"total":686.16},{"name":"底层石膏找平、打磨处理（冲筋工艺满刮）","unit":"m2","qty":37.19,"total":3988.63},{"name":"墙面贴网格布","unit":"m2","qty":37.19,"total":531.82},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":37.19,"total":2342.97},{"name":"窗套定制木基层","unit":"m","qty":8.3,"total":1016.75},{"name":"窗套木基础外部刷清漆、防火涂料","unit":"m","qty":8.3,"total":152.72}],"其他工程":[]}},"3F":{"衣帽间":{"天花工程":[{"name":"天花轻钢龙骨制作","unit":"m2","qty":17.02,"total":3131.68},{"name":"天花9.5mm双层石膏板吊顶","unit":"m2","qty":17.02,"total":2604.06},{"name":"线性轨道灯槽制作","unit":"m","qty":9.05,"total":2126.75},{"name":"天花钉眼封堵","unit":"m2","qty":17.02,"total":155.73},{"name":"天花接缝批嵌石膏、贴绷带","unit":"m2","qty":17.02,"total":434.01},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":17.02,"total":1072.26}],"地面工程":[{"name":"毛坯地面清理清扫","unit":"m2","qty":17.02,"total":59.57},{"name":"地面自流平（厚度≤30mm）","unit":"m2","qty":17.02,"total":1131.83},{"name":"地面刷地固","unit":"m2","qty":17.02,"total":314.02},{"name":"地面地暖填充及找平、表面收光（厚度≤50mm）","unit":"m2","qty":17.02,"total":1914.75},{"name":"瓷砖刷背胶","unit":"m2","qty":17.02,"total":791.43},{"name":"铺贴地砖（瓷砖甲供）","unit":"m2","qty":17.02,"total":3195.51}],"墙面工程":[{"name":"墙面刷界面剂","unit":"m2","qty":32.6,"total":601.47},{"name":"底层石膏找平、打磨处理（冲筋工艺满刮）","unit":"m2","qty":32.28,"total":3462.03},{"name":"墙面贴网格布","unit":"m2","qty":32.28,"total":461.6},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":32.28,"total":2033.64},{"name":"门套定制木基层","unit":"m","qty":5.0,"total":612.5},{"name":"门套木基础外部刷清漆、防火涂料","unit":"m","qty":5.0,"total":92.0},{"name":"窗套定制木基层","unit":"m","qty":8.6,"total":1053.5},{"name":"窗套木基础外部刷清漆、防火涂料","unit":"m","qty":8.6,"total":158.24}],"其他工程":[]},"卫生间":{"天花工程":[{"name":"天花轻钢龙骨制作","unit":"m2","qty":5.32,"total":978.88},{"name":"天花9.5mm双层耐水石膏板吊顶","unit":"m2","qty":5.32,"total":897.75},{"name":"定制反光灯槽","unit":"m","qty":2.16,"total":706.32},{"name":"灯带箱基础外部刷清漆、防火涂料","unit":"m","qty":2.16,"total":39.74},{"name":"嵌入式射灯预埋","unit":"个","qty":4.0,"total":333.6},{"name":"天花钉眼封堵","unit":"m2","qty":5.32,"total":48.68},{"name":"天花接缝批嵌石膏、贴绷带","unit":"m2","qty":5.32,"total":135.66},{"name":"基层满批耐水腻子2遍、打磨2遍","unit":"m2","qty":5.32,"total":363.09},{"name":"窗帘盒/跌级侧面基层满批耐水腻子2遍、打磨2遍","unit":"m2","qty":0.86,"total":58.7},{"name":"顶面阳角安装护角条","unit":"m","qty":2.16,"total":26.46},{"name":"检修口安制","unit":"个","qty":1.0,"total":274.25},{"name":"线型无框出风口基层板预制","unit":"m","qty":2.16,"total":198.72}],"地面工程":[{"name":"毛坯地面清理清扫","unit":"m2","qty":5.32,"total":18.62},{"name":"防水处理做R角","unit":"m","qty":12.04,"total":740.46},{"name":"管道四周防水处理","unit":"项","qty":1.0,"total":132.0},{"name":"地面刷防水（涂刷3遍）","unit":"m2","qty":5.32,"total":383.04},{"name":"地面地暖填充及找平、表面收光（厚度≤50mm）","unit":"m2","qty":4.32,"total":486.0},{"name":"淋浴房、门槛石止水钢板","unit":"项","qty":2.0,"total":1130.0},{"name":"门槛止水钢板双面防水处理","unit":"项","qty":2.0,"total":164.0},{"name":"瓷砖刷背胶","unit":"m2","qty":5.32,"total":247.38},{"name":"铺贴墙砖（瓷砖甲供）","unit":"m2","qty":5.32,"total":998.83}],"墙面工程":[{"name":"墙面基层毛坯粉刷规整（冲筋规方工艺）","unit":"m2","qty":28.01,"total":2865.42},{"name":"墙面刷防水（涂刷3遍）","unit":"m2","qty":28.01,"total":2016.72},{"name":"墙面拉毛","unit":"m2","qty":28.01,"total":714.25},{"name":"瓷砖刷背胶","unit":"m2","qty":28.01,"total":1302.46},{"name":"铺贴地砖（瓷砖甲供）","unit":"m2","qty":28.01,"total":5258.88},{"name":"门套定制木基层","unit":"m","qty":5.33,"total":652.92},{"name":"门套木基础外部刷清漆、防火涂料","unit":"m","qty":5.33,"total":98.07}],"其他工程":[]},"书房":{"天花工程":[{"name":"天花轻钢龙骨制作","unit":"m2","qty":16.33,"total":3004.72},{"name":"天花9.5mm双层石膏板吊顶","unit":"m2","qty":13.93,"total":2131.29},{"name":"木制天花多层板衬底","unit":"m2","qty":2.4,"total":421.2},{"name":"定制反光灯槽","unit":"m","qty":10.52,"total":3440.04},{"name":"灯带箱基础外部刷清漆、防火涂料","unit":"m","qty":10.52,"total":193.57},{"name":"嵌入式射灯预埋","unit":"个","qty":1.0,"total":83.4},{"name":"天花钉眼封堵","unit":"m2","qty":16.33,"total":149.42},{"name":"天花接缝批嵌石膏、贴绷带","unit":"m2","qty":16.33,"total":416.42},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":16.33,"total":1028.79},{"name":"窗帘盒/跌级侧面基层满批腻子2遍、打磨2遍","unit":"m2","qty":2.95,"total":185.85},{"name":"顶面阳角安装护角条","unit":"m","qty":10.52,"total":128.87}],"地面工程":[{"name":"毛坯地面清理清扫","unit":"m2","qty":30.0,"total":105.0},{"name":"地面自流平（厚度≤30mm）","unit":"m2","qty":30.0,"total":1995.0},{"name":"地面刷地固","unit":"m2","qty":30.0,"total":553.5},{"name":"地面地暖填充及找平、表面收光（厚度≤50mm）","unit":"m2","qty":30.0,"total":3375.0},{"name":"瓷砖刷背胶","unit":"m2","qty":2.15,"total":99.97},{"name":"铺贴地砖（瓷砖甲供）","unit":"m2","qty":2.15,"total":403.66}],"墙面工程":[{"name":"墙面刷界面剂","unit":"m2","qty":47.81,"total":882.09},{"name":"底层石膏找平、打磨处理（冲筋工艺满刮）","unit":"m2","qty":47.81,"total":5127.62},{"name":"墙面贴网格布","unit":"m2","qty":47.81,"total":683.68},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":47.81,"total":3012.03},{"name":"门套定制木基层","unit":"m","qty":10.64,"total":1303.4},{"name":"门套木基础外部刷清漆、防火涂料","unit":"m","qty":10.64,"total":195.78},{"name":"窗套定制木基层","unit":"m","qty":10.18,"total":1247.05},{"name":"窗套木基础外部刷清漆、防火涂料","unit":"m","qty":10.18,"total":187.31},{"name":"墙面阳角安装护角条","unit":"m","qty":2.3,"total":28.18}],"其他工程":[]},"楼梯间":{"天花工程":[],"地面工程":[],"墙面工程":[{"name":"墙面刷界面剂","unit":"m2","qty":27.15,"total":500.92},{"name":"底层石膏找平、打磨处理（冲筋工艺满刮）","unit":"m2","qty":27.15,"total":2911.84},{"name":"墙面贴网格布","unit":"m2","qty":27.15,"total":388.25},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":27.15,"total":1710.45},{"name":"门套定制木基层","unit":"m","qty":5.34,"total":654.15},{"name":"门套木基础外部刷清漆、防火涂料","unit":"m","qty":5.34,"total":98.26},{"name":"窗套定制木基层","unit":"m","qty":3.66,"total":448.35},{"name":"窗套木基础外部刷清漆、防火涂料","unit":"m","qty":3.66,"total":67.34}],"其他工程":[]}},"3F夹层":{"影音室":{"天花工程":[{"name":"天花轻钢龙骨制作","unit":"m2","qty":17.01,"total":3129.84},{"name":"天花9.5mm双层石膏板吊顶","unit":"m2","qty":17.01,"total":2602.53},{"name":"定制反光灯槽","unit":"m","qty":7.32,"total":2393.64},{"name":"灯带箱基础外部刷清漆、防火涂料","unit":"m","qty":7.32,"total":134.69},{"name":"嵌入式射灯预埋","unit":"个","qty":4.0,"total":333.6},{"name":"天花钉眼封堵","unit":"m2","qty":17.01,"total":155.64},{"name":"天花接缝批嵌石膏、贴绷带","unit":"m2","qty":17.01,"total":433.75},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":17.01,"total":1071.63},{"name":"窗帘盒/跌级侧面基层满批腻子2遍、打磨2遍","unit":"m2","qty":2.93,"total":184.59},{"name":"顶面阳角安装护角条","unit":"m","qty":7.32,"total":89.67},{"name":"检修口安制","unit":"个","qty":1.0,"total":274.25},{"name":"线型无框出风口基层板预制","unit":"m","qty":1.2,"total":110.4}],"地面工程":[{"name":"毛坯地面清理清扫","unit":"m2","qty":17.01,"total":59.53},{"name":"地面自流平（厚度≤30mm）","unit":"m2","qty":17.01,"total":1131.16},{"name":"地面刷地固","unit":"m2","qty":17.01,"total":313.83},{"name":"地面地暖填充及找平、表面收光（厚度≤50mm）","unit":"m2","qty":17.01,"total":1913.62}],"墙面工程":[{"name":"墙面刷界面剂","unit":"m2","qty":32.95,"total":607.93},{"name":"墙面轻钢龙骨","unit":"m2","qty":32.95,"total":4036.38},{"name":"墙面轻钢龙骨封欧松板","unit":"m2","qty":32.95,"total":4761.27},{"name":"门套定制木基层","unit":"m","qty":4.8,"total":588.0},{"name":"门套木基础外部刷清漆、防火涂料","unit":"m","qty":4.8,"total":88.32},{"name":"窗套定制木基层","unit":"m","qty":7.4,"total":906.5},{"name":"窗套木基础外部刷清漆、防火涂料","unit":"m","qty":7.4,"total":136.16}],"其他工程":[]},"楼梯间":{"天花工程":[],"地面工程":[],"墙面工程":[],"其他工程":[]}},"阁楼":{"书房":{"天花工程":[{"name":"顶面刷界面剂","unit":"m2","qty":36.3,"total":669.74},{"name":"底层石膏找平、打磨处理（冲筋工艺满刮）","unit":"m2","qty":36.3,"total":3893.18},{"name":"顶面贴网格布","unit":"m2","qty":36.3,"total":519.09},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":36.3,"total":2286.9}],"地面工程":[{"name":"毛坯地面清理清扫","unit":"m2","qty":21.98,"total":76.93},{"name":"地面自流平（厚度≤30mm）","unit":"m2","qty":21.98,"total":1461.67},{"name":"地面刷地固","unit":"m2","qty":21.98,"total":405.53},{"name":"地面找平、表面收光（厚度≤50mm）","unit":"m2","qty":21.98,"total":2472.75}],"墙面工程":[{"name":"墙面刷界面剂","unit":"m2","qty":64.99,"total":1199.07},{"name":"底层石膏找平、打磨处理（冲筋工艺满刮）","unit":"m2","qty":64.99,"total":6970.18},{"name":"墙面贴网格布","unit":"m2","qty":64.99,"total":929.36},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":64.99,"total":4094.37},{"name":"窗套定制木基层","unit":"m","qty":12.06,"total":1477.35},{"name":"窗套木基础外部刷清漆、防火涂料","unit":"m","qty":12.06,"total":221.9}],"其他工程":[]},"楼梯间":{"天花工程":[{"name":"顶面刷界面剂","unit":"m2","qty":6.57,"total":121.22},{"name":"底层石膏找平、打磨处理（冲筋工艺满刮）","unit":"m2","qty":6.57,"total":704.63},{"name":"顶面贴网格布","unit":"m2","qty":6.57,"total":93.95},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":6.57,"total":413.91}],"地面工程":[],"墙面工程":[{"name":"墙面刷界面剂","unit":"m2","qty":39.11,"total":721.58},{"name":"底层石膏找平、打磨处理（冲筋工艺满刮）","unit":"m2","qty":39.11,"total":4194.55},{"name":"墙面贴网格布","unit":"m2","qty":39.11,"total":559.27},{"name":"基层满批腻子2遍、打磨2遍","unit":"m2","qty":39.11,"total":2463.93},{"name":"门套定制木基层","unit":"m","qty":5.1,"total":624.75},{"name":"门套木基础外部刷清漆、防火涂料","unit":"m","qty":5.1,"total":93.84}],"其他工程":[]},"屋顶露台":{"天花工程":[],"地面工程":[],"墙面工程":[],"其他工程":[]}}},"electrical":{"categories":{"电气穿管布线工程":179650.0,"其  他":29400.0},"total":209050.0},"measures":{"items":[{"name":"粉尘控制","total":1200.0},{"name":"施工噪音控制","total":1200.0},{"name":"安全警示及文明施工标志牌","total":700.0},{"name":"现场各类图表","total":500.0},{"name":"场容保洁","total":16000.0},{"name":"竣工开荒","total":2900.0},{"name":"临边洞口安全防护","total":6000.0},{"name":"作业防护用具","total":1500.0},{"name":"建筑门窗做保护","total":4000.0},{"name":"安全器材","total":280.0},{"name":"建设工程一切险及第三者意外险","total":6000.0},{"name":"工人车旅费","total":12000.0},{"name":"临时厕所","total":1500.0},{"name":"仓库用房及货架等","total":2000.0},{"name":"临时配电线路","total":3000.0},{"name":"总临时电箱","total":1500.0},{"name":"施工临时二级电箱及三级箱","total":1200.0},{"name":"临时风扇","total":480.0},{"name":"垃圾清运费（内装垃圾运至一层临时堆放区域，不含外运及其他专业分包的垃圾）","total":6000.0},{"name":"内装材料搬楼费","total":7000.0},{"name":"各分类装饰精放线、规整、测量","total":8000.0},{"name":"竣工图电子档归档U盘","total":200.0},{"name":"活动（含部分钢管）脚手架（含跳板）及施工木梯","total":3000.0},{"name":"项目经理服务费","total":120000.0}],"total":206160}};
+
+const GOLD='#C9A96E',GOLD_L='#E8D5A8',GOLD_D='#8B6914',
+  CEIL='#6BA3D6',FLOOR='#D4955A',WALL='#A77DCC',OTHER='#5EAB8B';
+const PALETTE=['#C9A96E','#6BA3D6','#D4955A','#A77DCC','#5EAB8B','#D66B6B','#7BC5AE','#C97DB8'];
+
+function fmt(n){ return '¥'+n.toLocaleString('zh-CN',{minimumFractionDigits:0,maximumFractionDigits:0}); }
+function fmtK(n){ return '¥'+(n/10000).toFixed(1)+'万'; }
+
+// Compute floor totals
+function floorTotal(floorName){
+  const rooms=DATA.floors[floorName];
+  let t=0;
+  for(const room in rooms){
+    for(const cat in rooms[room]){
+      rooms[room][cat].forEach(i=>t+=i.total);
+    }
+  }
+  return t;
+}
+
+function roomTotal(floorName,roomName){
+  const cats=DATA.floors[floorName][roomName];
+  let t=0;
+  for(const cat in cats) cats[cat].forEach(i=>t+=i.total);
+  return t;
+}
+
+function catTotal(floorName,roomName,catName){
+  return (DATA.floors[floorName][roomName][catName]||[]).reduce((s,i)=>s+i.total,0);
+}
+
+const FLOORS=['1F','2F','3F','3F夹层','阁楼'];
+const FLOOR_TOTALS=FLOORS.map(f=>floorTotal(f));
+const INTERIOR_TOTAL=FLOOR_TOTALS.reduce((a,b)=>a+b,0);
+
+// === Progress Bar ===
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  const p=window.scrollY/h;
+  document.getElementById('progressBar').style.transform='scaleX('+p+')';
+});
+
+// === 1. Donut Chart ===
+(function(){
+  const el=document.getElementById('donutChart');
+  if(!el)return;
+  const chart=echarts.init(el,null,{renderer:'svg'});
+  const pieData=[
+    {name:'各楼层内装',value:Math.round(INTERIOR_TOTAL)},
+    {name:'强弱电安装',value:209050},
+    {name:'施工措施费',value:206160},
+    {name:'企业管理费',value:98000}
+  ];
+  chart.setOption({
+    tooltip:{
+      trigger:'item',
+      backgroundColor:'rgba(15,15,25,0.95)',
+      borderColor:GOLD,
+      borderWidth:1,
+      textStyle:{color:'#F0EDE6',fontFamily:'Inter'},
+      formatter:function(p){
+        return '<b style="color:'+GOLD_L+'">'+p.name+'</b><br/>'+
+          '<span style="font-size:18px;font-weight:700;color:'+p.color+'">'+fmt(p.value)+'</span><br/>'+
+          '<span style="color:#999">占比 '+p.percent+'%</span>';
+      }
+    },
+    series:[{
+      type:'pie',
+      radius:['52%','78%'],
+      center:['50%','50%'],
+      avoidLabelOverlap:true,
+      padAngle:2,
+      itemStyle:{borderRadius:6},
+      label:{show:false},
+      emphasis:{
+        scaleSize:8,
+        label:{show:true,fontSize:14,fontWeight:600,color:GOLD_L,formatter:'{b}\n{d}%'}
+      },
+      data:pieData.map((d,i)=>({...d,itemStyle:{color:PALETTE[i]}}))
+    }]
+  });
+
+  // Legend
+  const legendEl=document.getElementById('donutLegend');
+  let html='';
+  pieData.forEach((d,i)=>{
+    const pct=(d.value/pieData.reduce((a,b)=>a+b.value,0)*100).toFixed(1);
+    html+=`<div style="display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid rgba(201,169,110,0.1)">
+      <div style="width:12px;height:12px;border-radius:3px;background:${PALETTE[i]}"></div>
+      <div style="flex:1">
+        <p style="font-size:14px;color:#F0EDE6">${d.name}</p>
+        <p style="font-size:12px;color:#9A9494">${pct}%</p>
+      </div>
+      <p class="stat-num" style="font-size:18px;color:${PALETTE[i]}">${fmtK(d.value)}</p>
+    </div>`;
+  });
+  legendEl.innerHTML=html;
+  window.addEventListener('resize',()=>chart.resize());
+})();
+
+// === 2. Floor Bar Chart ===
+(function(){
+  const el=document.getElementById('floorBarChart');
+  if(!el)return;
+  const chart=echarts.init(el,null,{renderer:'svg'});
+  const floorLabels=FLOORS;
+  chart.setOption({
+    tooltip:{
+      trigger:'axis',
+      backgroundColor:'rgba(15,15,25,0.95)',
+      borderColor:GOLD,borderWidth:1,
+      textStyle:{color:'#F0EDE6',fontFamily:'Inter'},
+      formatter:function(p){
+        const d=p[0];
+        return '<b style="color:'+GOLD_L+'">'+d.name+'</b><br/>'+
+          '<span style="font-size:18px;font-weight:700;color:'+GOLD+'">'+fmt(d.value)+'</span><br/>'+
+          '<span style="color:#999">'+Object.keys(DATA.floors[d.name]).length+' 个房间</span>';
+      }
+    },
+    grid:{left:80,right:40,top:20,bottom:40},
+    xAxis:{
+      type:'category',data:floorLabels,
+      axisLine:{lineStyle:{color:'rgba(201,169,110,0.2)'}},
+      axisLabel:{color:GOLD_L,fontFamily:'Inter',fontSize:13,fontWeight:600}
+    },
+    yAxis:{
+      type:'value',
+      axisLine:{show:false},
+      splitLine:{lineStyle:{color:'rgba(201,169,110,0.06)'}},
+      axisLabel:{color:'#666',fontFamily:'Inter',formatter:function(v){return '¥'+(v/10000).toFixed(0)+'万';}}
+    },
+    series:[{
+      type:'bar',
+      data:FLOOR_TOTALS.map((v,i)=>({value:Math.round(v),itemStyle:{
+        color:new echarts.graphic.LinearGradient(0,0,0,1,[
+          {offset:0,color:PALETTE[i]},
+          {offset:1,color:'rgba(10,10,15,0.3)'}
+        ]),
+        borderRadius:[6,6,0,0]
+      }})),
+      barWidth:'50%',
+      emphasis:{itemStyle:{shadowBlur:20,shadowColor:'rgba(201,169,110,0.3)'}}
+    }]
+  });
+  chart.on('click',function(p){
+    selectFloor(p.name);
+  });
+  window.addEventListener('resize',()=>chart.resize());
+})();
+
+// === 3. Floor Drill-Down ===
+let currentFloor='1F';
+let roomStackChart=null;
+
+function selectFloor(floorName){
+  currentFloor=floorName;
+  document.querySelectorAll('#floorChips .chip').forEach(c=>{
+    c.classList.toggle('active',c.dataset.floor===floorName);
+  });
+  renderRoomStack(floorName);
+  document.getElementById('roomDetailPanel').innerHTML='<p style="color:var(--text-secondary);font-size:14px">点击左侧图表中的房间查看工程明细</p>';
+}
+
+// Render floor chips
+(function(){
+  const container=document.getElementById('floorChips');
+  FLOORS.forEach(f=>{
+    const chip=document.createElement('span');
+    chip.className='chip'+(f==='1F'?' active':'');
+    chip.dataset.floor=f;
+    chip.textContent=f+' · '+fmtK(floorTotal(f));
+    chip.onclick=()=>selectFloor(f);
+    container.appendChild(chip);
+  });
+})();
+
+function renderRoomStack(floorName){
+  const el=document.getElementById('roomStackChart');
+  if(!roomStackChart) roomStackChart=echarts.init(el,null,{renderer:'svg'});
+  const rooms=Object.keys(DATA.floors[floorName]);
+  const ceilData=rooms.map(r=>Math.round(catTotal(floorName,r,'天花工程')));
+  const floorData=rooms.map(r=>Math.round(catTotal(floorName,r,'地面工程')));
+  const wallData=rooms.map(r=>Math.round(catTotal(floorName,r,'墙面工程')));
+  const otherData=rooms.map(r=>Math.round(catTotal(floorName,r,'其他工程')));
+
+  roomStackChart.setOption({
+    tooltip:{
+      trigger:'axis',
+      backgroundColor:'rgba(15,15,25,0.95)',
+      borderColor:GOLD,borderWidth:1,
+      textStyle:{color:'#F0EDE6',fontFamily:'Inter',fontSize:12},
+      formatter:function(params){
+        let s='<b style="color:'+GOLD_L+'">'+params[0].name+'</b><br/>';
+        let total=0;
+        params.forEach(p=>{total+=p.value;s+='<span style="color:'+p.color+'">●</span> '+p.seriesName+': '+fmt(p.value)+'<br/>';});
+        s+='<br/><b style="color:'+GOLD+'">合计: '+fmt(total)+'</b>';
+        return s;
+      }
+    },
+    legend:{
+      data:['天花工程','地面工程','墙面工程','其他工程'],
+      textStyle:{color:'#999',fontFamily:'Inter',fontSize:11},
+      top:0,itemWidth:12,itemHeight:12,itemGap:16
+    },
+    grid:{left:20,right:20,top:40,bottom:60,containLabel:true},
+    xAxis:{
+      type:'category',data:rooms,
+      axisLine:{lineStyle:{color:'rgba(201,169,110,0.2)'}},
+      axisLabel:{color:'#ccc',fontSize:11,rotate:rooms.length>5?30:0,fontFamily:'Noto Serif SC'}
+    },
+    yAxis:{
+      type:'value',
+      axisLine:{show:false},
+      splitLine:{lineStyle:{color:'rgba(201,169,110,0.06)'}},
+      axisLabel:{color:'#666',fontFamily:'Inter',formatter:function(v){return v>=10000?'¥'+(v/10000).toFixed(0)+'万':'¥'+v;}}
+    },
+    series:[
+      {name:'天花工程',type:'bar',stack:'total',data:ceilData,itemStyle:{color:CEIL,borderRadius:[0,0,0,0]},barWidth:'55%'},
+      {name:'地面工程',type:'bar',stack:'total',data:floorData,itemStyle:{color:FLOOR}},
+      {name:'墙面工程',type:'bar',stack:'total',data:wallData,itemStyle:{color:WALL}},
+      {name:'其他工程',type:'bar',stack:'total',data:otherData,itemStyle:{color:OTHER,borderRadius:[4,4,0,0]}}
+    ]
+  },true);
+
+  roomStackChart.off('click');
+  roomStackChart.on('click',function(p){
+    renderRoomDetail(currentFloor,p.name);
+  });
+  window.addEventListener('resize',()=>roomStackChart.resize());
+}
+renderRoomStack('1F');
+
+function renderRoomDetail(floorName,roomName){
+  const panel=document.getElementById('roomDetailPanel');
+  const cats=DATA.floors[floorName][roomName];
+  const rt=roomTotal(floorName,roomName);
+  let html=`<h4 style="color:var(--gold);font-family:'Noto Serif SC';font-size:16px;margin-bottom:4px">${roomName}</h4>`;
+  html+=`<p style="color:var(--text-secondary);font-size:13px;margin-bottom:16px">${floorName} · 合计 ${fmt(rt)}</p>`;
+
+  const catColors={'天花工程':CEIL,'地面工程':FLOOR,'墙面工程':WALL,'其他工程':OTHER};
+  for(const catName of ['天花工程','地面工程','墙面工程','其他工程']){
+    const items=cats[catName];
+    if(!items||items.length===0)continue;
+    const ct=items.reduce((s,i)=>s+i.total,0);
+    html+=`<div style="margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+        <div style="width:8px;height:8px;border-radius:2px;background:${catColors[catName]}"></div>
+        <span style="font-size:13px;font-weight:600;color:${catColors[catName]}">${catName}</span>
+        <span style="font-size:12px;color:#999;margin-left:auto">${fmt(Math.round(ct))}</span>
+      </div>
+      <table class="detail-table"><thead><tr><th>项目</th><th>单位</th><th>工程量</th><th style="text-align:right">金额</th></tr></thead><tbody>`;
+    items.forEach(item=>{
+      html+=`<tr><td>${item.name}</td><td>${item.unit}</td><td>${item.qty}</td><td>${fmt(Math.round(item.total))}</td></tr>`;
+    });
+    html+=`</tbody></table></div>`;
+  }
+  panel.innerHTML=html;
+  panel.style.maxHeight='420px';
+  panel.style.overflowY='auto';
+}
+
+// === 4. Electrical Chart ===
+(function(){
+  const el=document.getElementById('elecChart');
+  if(!el)return;
+  const chart=echarts.init(el,null,{renderer:'svg'});
+  chart.setOption({
+    tooltip:{
+      trigger:'item',
+      backgroundColor:'rgba(15,15,25,0.95)',
+      borderColor:GOLD,borderWidth:1,
+      textStyle:{color:'#F0EDE6',fontFamily:'Inter'},
+      formatter:function(p){
+        return '<b style="color:'+GOLD_L+'">'+p.name+'</b><br/>'+
+          '<span style="font-size:16px;font-weight:700;color:'+p.color+'">'+fmt(p.value)+'</span><br/>'+
+          '<span style="color:#999">占比 '+p.percent+'%</span>';
+      }
+    },
+    series:[{
+      type:'pie',
+      radius:['45%','72%'],
+      padAngle:3,
+      itemStyle:{borderRadius:6},
+      label:{show:true,color:'#ccc',fontSize:12,fontFamily:'Noto Serif SC',formatter:'{b}\n{d}%'},
+      data:[
+        {name:'电气穿管布线',value:179650,itemStyle:{color:CEIL}},
+        {name:'其他工程',value:29400,itemStyle:{color:OTHER}}
+      ]
+    }]
+  });
+  window.addEventListener('resize',()=>chart.resize());
+})();
+
+// === 5. Measures Chart ===
+(function(){
+  const el=document.getElementById('measuresChart');
+  if(!el)return;
+  const chart=echarts.init(el,null,{renderer:'svg'});
+  const items=DATA.measures.items.sort((a,b)=>b.total-a.total);
+  chart.setOption({
+    tooltip:{
+      trigger:'axis',
+      backgroundColor:'rgba(15,15,25,0.95)',
+      borderColor:GOLD,borderWidth:1,
+      textStyle:{color:'#F0EDE6',fontFamily:'Inter'},
+      formatter:function(p){
+        return '<b style="color:'+GOLD_L+'">'+p[0].name+'</b><br/>'+
+          '<span style="font-size:16px;font-weight:700;color:'+GOLD+'">'+fmt(p[0].value)+'</span>';
+      }
+    },
+    grid:{left:10,right:50,top:10,bottom:10,containLabel:true},
+    xAxis:{
+      type:'value',
+      axisLine:{show:false},
+      splitLine:{lineStyle:{color:'rgba(201,169,110,0.06)'}},
+      axisLabel:{color:'#666',fontFamily:'Inter',formatter:function(v){return v>=10000?(v/10000)+'万':v;}}
+    },
+    yAxis:{
+      type:'category',
+      data:items.map(i=>i.name.length>8?i.name.substring(0,8)+'…':i.name),
+      inverse:true,
+      axisLine:{lineStyle:{color:'rgba(201,169,110,0.2)'}},
+      axisLabel:{color:'#ccc',fontSize:10,fontFamily:'Noto Serif SC'}
+    },
+    series:[{
+      type:'bar',
+      data:items.map((item,i)=>({
+        value:item.total,
+        itemStyle:{
+          color:new echarts.graphic.LinearGradient(0,0,1,0,[
+            {offset:0,color:'rgba(201,169,110,0.15)'},
+            {offset:1,color:GOLD}
+          ]),
+          borderRadius:[0,4,4,0]
+        }
+      })),
+      barWidth:'60%',
+      label:{show:true,position:'right',color:'#999',fontSize:10,fontFamily:'Inter',formatter:function(p){return fmt(p.value);}}
+    }]
+  });
+  window.addEventListener('resize',()=>chart.resize());
+})();
+
+// === 6. Unit Cost Cards ===
+(function(){
+  const container=document.getElementById('unitCostCards');
+  const area=290;
+  const metrics=[
+    {label:'工程总造价',value:914667,unit:'/m²'},
+    {label:'基础内装',value:INTERIOR_TOTAL,unit:'/m²'},
+    {label:'强弱电安装',value:209050,unit:'/m²'},
+    {label:'施工措施费',value:206160,unit:'/m²'},
+  ];
+  metrics.forEach(m=>{
+    const perM2=Math.round(m.value/area);
+    const card=document.createElement('div');
+    card.className='card p-5 text-center';
+    card.innerHTML=`<p style="font-size:11px;color:var(--text-secondary);margin-bottom:8px">${m.label}</p>
+      <p class="stat-num" style="font-size:22px;color:var(--gold-light)">¥${perM2.toLocaleString()}</p>
+      <p style="font-size:11px;color:var(--text-secondary);margin-top:4px">${m.unit}</p>`;
+    container.appendChild(card);
+  });
+})();
+
+// === GSAP Animations ===
+gsap.registerPlugin(ScrollTrigger);
+gsap.utils.toArray('.fade-up').forEach(el=>{
+  gsap.to(el,{
+    opacity:1,y:0,duration:0.8,ease:'power3.out',
+    scrollTrigger:{trigger:el,start:'top 88%',once:true}
+  });
+});
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"75124c326cb447fe934cde04713ae013","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
